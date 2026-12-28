@@ -44,7 +44,7 @@ body.off:after{opacity:0}
 ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
 ol li{border-top:1px solid var(--line);padding-top:18px;color:var(--mut)}
 ol h3{color:var(--tx)}ol span{color:var(--or);font:2rem Fraunces,serif}
-input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--tx);font:inherit;margin-bottom:12px}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--tx);font:inherit;margin-bottom:12px}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
 dialog{margin:auto;background:var(--card);color:var(--tx);border:1px solid var(--or);border-radius:16px;padding:28px;max-width:min(520px,92vw)}
 dialog::backdrop{background:#000c}
@@ -62,7 +62,7 @@ footer{border-top:1px solid var(--line);color:var(--mut)}
 <section class="hero">
 <div class="in"><h1>Store SeaNet</h1>
 <p style="color:var(--tx);font-size:1.1rem;margin-bottom:0">Suka vibe server ini? Wujudkan dukunganmu lewat Store—dapatkan rank, prefix, dan akses eksklusif yang bikin namamu langsung menonjol di chat.</p>
-<p>Silakan scroll ke bawah untuk memilih rank dan key.</p>
+<p><b>Mendukung Minecraft Java dan Bedrock.</b><br>Silakan scroll ke bawah untuk memilih rank dan key.</p>
 <a class="btn" href="#rank">Beli rank</a><a class="btn ghost" href="#item">KeyShop</a></div>
 <button id="lamp" aria-label="Nyalakan atau matikan lampu">
 <svg viewBox="0 0 200 330" fill="none" stroke-linecap="round"><path class="glow" d="M100-60V60" stroke-width="5"/><rect x="72" y="60" width="56" height="70" rx="8" fill="#1b1e24"/><path class="glow" stroke-width="7" d="M80 132C80 175 30 190 30 240a70 70 0 00140 0c0-50-50-65-50-108"/></svg>
@@ -77,7 +77,7 @@ footer{border-top:1px solid var(--line);color:var(--mut)}
 <li><span>4</span><h3>Terima</h3>Rank atau key dikirim ke akun Anda.</li></ol></section>
 </main>
 <footer>© <span id="year"></span> <span data-n></span></footer>
-<dialog id="modal"><h3></h3><p style="margin:12px 0"></p><form id="form"><input name="user" placeholder="Username game" aria-label="Username game" required><button class="btn">Kirim lewat WhatsApp</button> <button type="button" class="btn ghost" id="batal">Batal</button></form></dialog>
+<dialog id="modal"><h3></h3><p style="margin:12px 0"></p><form id="form"><select name="edisi" aria-label="Edisi Minecraft" required><option value="">Pilih edisi Minecraft</option><option>Java</option><option>Bedrock</option></select><input name="user" placeholder="Username game" aria-label="Username game" required><button class="btn">Kirim lewat WhatsApp</button> <button type="button" class="btn ghost" id="batal">Batal</button></form></dialog>
 <script>
 // ===== UBAH DATA DI SINI =====
 const NAMA="SeaNet";
@@ -128,13 +128,18 @@ for(const [id,data] of [["#ranks",RANK],["#items",ITEM]])data.forEach(d=>{
  c.querySelector("button").onclick=()=>{pilih=d;jenis=id=="#ranks"?"rank":"key";$("#modal h3").textContent=d[0];$("#modal p").textContent=d[2];$("#modal").showModal()};
  $(id).append(c)});
 let pilih,jenis;
+function titik(){
+ const f=$("#form").elements,v=f.user.value.replace(/^\.+/,""),baru=f.edisi.value=="Bedrock"&&v?"."+v:v;
+ if(f.user.value!=baru)f.user.value=baru}
+$("#form").addEventListener("input",titik);
+$("#form").addEventListener("change",titik);
 $("#batal").onclick=()=>$("#modal").close();
 $("#lamp").onclick=()=>document.body.classList.toggle("off");
 addEventListener("pointermove",e=>{document.body.style.setProperty("--x",e.clientX+"px");document.body.style.setProperty("--y",e.clientY+"px")});
 $("#form").onsubmit=e=>{e.preventDefault();
  const nama=pilih[0].replace("🗝️ ","");
  const teks=pilih[2]=="Syarat khusus"?`Halo admin SeaNet, saya mau tanya syarat rank ${nama}.`:`Halo admin SeaNet, saya mau beli ${jenis} ${nama} dengan harga ${pilih[2]}.`;
- window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(`${teks}\nUsername: ${e.target.elements.user.value}`),"_blank");
+ window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(`${teks}\nEdisi: Minecraft ${e.target.elements.edisi.value}\nUsername: ${e.target.elements.edisi.value=="Bedrock"?"."+e.target.elements.user.value.trim().replace(/^\.+/,""):e.target.elements.user.value.trim()}`),"_blank");
  $("#modal").close()};
 </script>
 </body>
