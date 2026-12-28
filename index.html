@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Store SeaNet</title>
+<meta name="claude:search" content="Store SeaNet is a game server store page listing ranks and crate keys with prices. Visitors pick one, enter a game username and send the order through WhatsApp. Dark design with a glowing orange lamp.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a0d;--card:#10141a;--line:#222831;--tx:#f1ece6;--mut:#a29d98;--or:#ff6a1a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.7 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.15}
+h1{font-size:clamp(2.6rem,8vw,5.2rem)}h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:28px}
+a{color:inherit;text-decoration:none}
+section,nav,footer{max-width:1100px;margin:auto;padding:72px 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px;gap:12px}
+nav div{display:flex;gap:24px;color:var(--mut)}
+.logo{font:500 1.4rem Fraunces,Georgia,serif}
+.btn{display:inline-block;background:var(--or);color:#160a02;font:700 .95rem Manrope,sans-serif;padding:13px 26px;border:1px solid var(--or);border-radius:40px;cursor:pointer;transition:.3s}
+.btn:hover{box-shadow:0 0 30px #ff6a1a99;transform:translateY(-2px)}
+.ghost{background:none;color:var(--tx)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;min-height:82vh;padding-top:0}
+.hero p{color:var(--mut);max-width:440px;margin:20px 0 30px}
+.hero .btn{margin:0 8px 10px 0}
+#lamp{background:none;border:0;cursor:pointer;justify-self:center;align-self:start;width:min(280px,70vw);transform-origin:top;animation:sway 6s ease-in-out infinite;color:var(--mut)}
+#lamp svg{width:100%;overflow:visible}
+.glow{stroke:var(--or);filter:drop-shadow(0 0 8px var(--or)) drop-shadow(0 0 30px var(--or));transition:.5s}
+.off .glow{stroke:#4a3428;filter:none}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(350px at var(--x,75%) var(--y,30%),#ff6a1a14,transparent);transition:opacity .5s}
+body.off:after{opacity:0}
+@keyframes sway{50%{transform:rotate(3deg)}0%,100%{transform:rotate(-3deg)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;transition:.3s}
+.card:hover{border-color:var(--or);transform:translateY(-5px)}
+.card p{color:var(--mut)}.card b{color:var(--or)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filter .btn{padding:7px 18px}
+.work{cursor:pointer;padding:0;overflow:hidden;text-align:left;color:var(--tx);font:inherit}
+.pic{height:190px;background:radial-gradient(circle at var(--p),#ff6a1a88,#1a1210 35%,#0d1015 75%) center/cover}
+.work div:last-child{padding:18px}
+ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+ol li{border-top:1px solid var(--line);padding-top:18px;color:var(--mut)}
+ol h3{color:var(--tx)}ol span{color:var(--or);font:2rem Fraunces,serif}
+input,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--tx);font:inherit;margin-bottom:12px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+dialog{margin:auto;background:var(--card);color:var(--tx);border:1px solid var(--or);border-radius:16px;padding:28px;max-width:min(520px,92vw)}
+dialog::backdrop{background:#000c}
+footer{border-top:1px solid var(--line);color:var(--mut)}
+.in{animation:up .9s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:720px){.hero,.contact{grid-template-columns:1fr}.hero{padding-top:20px;min-height:0}#lamp{order:-1;width:170px}nav div{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#">⚡ <span data-n></span></a><div><a href="#rank">Rank</a><a href="#item">KeyShop</a><a href="#cara">Cara beli</a></div><a class="btn" href="#rank">Belanja</a></nav>
+<main>
+<section class="hero">
+<div class="in"><h1>Store SeaNet</h1>
+<p style="color:var(--tx);font-size:1.1rem;margin-bottom:0">Suka vibe server ini? Wujudkan dukunganmu lewat Store—dapatkan rank, prefix, dan akses eksklusif yang bikin namamu langsung menonjol di chat.</p>
+<p>Silakan scroll ke bawah untuk memilih rank dan key.</p>
+<a class="btn" href="#rank">Beli rank</a><a class="btn ghost" href="#item">KeyShop</a></div>
+<button id="lamp" aria-label="Nyalakan atau matikan lampu">
+<svg viewBox="0 0 200 330" fill="none" stroke-linecap="round"><path class="glow" d="M100-60V60" stroke-width="5"/><rect x="72" y="60" width="56" height="70" rx="8" fill="#1b1e24"/><path class="glow" stroke-width="7" d="M80 132C80 175 30 190 30 240a70 70 0 00140 0c0-50-50-65-50-108"/></svg>
+<small>Ketuk lampunya</small></button>
+</section>
+<section id="rank"><h2>Daftar rank</h2><div class="grid" id="ranks"></div></section>
+<section id="item"><h2>KeyShop</h2><div class="grid" id="items"></div></section>
+<section id="cara"><h2>Cara beli</h2><ol>
+<li><span>1</span><h3>Pilih</h3>Tekan tombol Beli pada rank atau key.</li>
+<li><span>2</span><h3>Isi username</h3>Tulis username game Anda.</li>
+<li><span>3</span><h3>Bayar</h3>Admin mengirim cara pembayaran lewat WhatsApp.</li>
+<li><span>4</span><h3>Terima</h3>Rank atau key dikirim ke akun Anda.</li></ol></section>
+</main>
+<footer>© <span id="year"></span> <span data-n></span></footer>
+<dialog id="modal"><h3></h3><p style="margin:12px 0"></p><form id="form"><input name="user" placeholder="Username game" aria-label="Username game" required><button class="btn">Kirim lewat WhatsApp</button> <button type="button" class="btn ghost" id="batal">Batal</button></form></dialog>
+<script>
+// ===== UBAH DATA DI SINI =====
+const NAMA="SeaNet";
+const WA="6282257702625"; // nomor WhatsApp, awali 62
+// nama, keterangan, harga
+const RANK=[
+["Acolyte","Prefix Acolyte, 2 home, kit harian.","Rp10.000"],
+["Squire","Fitur Acolyte, 4 home, kit Squire.","Rp20.000"],
+["Knight","Fitur Squire, 6 home, kit mingguan.","Rp35.000"],
+["Baron","Fitur Knight, 8 home, efek partikel.","Rp55.000"],
+["Duke","Fitur Baron, 10 home, kit bulanan.","Rp80.000"],
+["Legend","Fitur Duke, 12 home, kit eksklusif.","Rp120.000"],
+["Imortal","Fitur Legend, 15 home, aura khusus.","Rp160.000"],
+["Celestial","Fitur Imortal, 20 home, efek langit.","Rp220.000"],
+["Demigod","Semua fitur, prefix khusus, kit tertinggi.","Rp300.000"],
+["Helper","Prefix Helper, membantu pemain di chat.","Syarat khusus"],
+["Admin","Prefix Admin, tampil menonjol di server.","Syarat khusus"],
+["T-Mod","Prefix T-Mod, moderator masa percobaan.","Syarat khusus"]];
+const ITEM=[
+["🗝️ Common Key","Membuka 1 Common Crate.","Rp3.000"],
+["🗝️ Rare Key","Membuka 1 Rare Crate.","Rp7.000"],
+["🗝️ Epic Key","Membuka 1 Epic Crate.","Rp12.000"],
+["🗝️ Legendary Key","Membuka 1 Legendary Crate.","Rp20.000"],
+["🗝️ Mythic Key","Membuka 1 Mythic Crate.","Rp30.000"]];
+// =============================
+const $=s=>document.querySelector(s);
+document.querySelectorAll("[data-n]").forEach(e=>e.textContent=NAMA);
+$("#year").textContent=new Date().getFullYear();
+// Diskon rank (persen). Isi 0 jika promo selesai.
+const DISKON=20;
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const DISKON_KEY=5;
+for(const [list,p] of [[RANK,DISKON],[ITEM,DISKON_KEY]])if(p)list.forEach(r=>{if(!r[2].startsWith("Rp"))return;r[3]=r[2];r[4]=p;r[2]=rp(Number(r[2].replace(/\D/g,""))*(100-p)/100)});
+const WARNA={
+Helper:["#d5ffe6","#0f9d58"],Admin:["#ff3b3b","#ff0000"],"T-Mod":["#ff8fc7","#ff3d68"],
+Acolyte:["#c9f7c5","#4fbf67"],Squire:["#e8eef5","#8fa3b8"],Knight:["#8fd3ff","#3d6bff"],
+Baron:["#e0a3ff","#8b3dff"],Duke:["#ff8a8a","#d6204e"],Legend:["#ffe27a","#ff8a00"],
+Imortal:["#ff6b6b","#d10f0f"],Celestial:["#8dffb0","#00b84a"],Demigod:["#fff3b0","#ff4d4d"]};
+for(const [id,data] of [["#ranks",RANK],["#items",ITEM]])data.forEach(d=>{
+ const c=document.createElement("article");c.className="card";
+ c.innerHTML=`<h3>${d[0]}</h3><p>${d[1]}</p><p>${d[3]?`<s>${d[3]}</s> <small>Diskon ${d[4]}%</small><br>`:""}<b style="font-size:1.4rem">${d[2]}</b></p><button class="btn">${d[2]=="Syarat khusus"?"Ajukan":"Beli"}</button>`;
+ const k={Common:"#ffffff",Rare:"#2bff6a",Epic:"#b44dff",Legendary:"#ff8a00",Mythic:"#ff2b2b"}[d[0].split(" ")[1]];
+ if(id=="#items"&&k)c.querySelector("h3").style.cssText=`color:${k};text-shadow:0 0 8px ${k},0 0 20px ${k}`;
+ const w=WARNA[d[0]];
+ if(w){const h=c.querySelector("h3");h.textContent=d[0];h.style.cssText=`background:linear-gradient(90deg,${w[0]},${w[1]});-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.8rem;width:fit-content;filter:drop-shadow(0 0 10px ${w[0]}66)`}
+ if(d[0]=="Helper")c.querySelector("h3").style.backgroundImage="linear-gradient(110deg,#0b6b3a,#4ee39a 30%,#eafff3 45%,#1fae66 60%,#0b6b3a)";
+ if(d[0]=="Admin")c.querySelector("h3").style.filter="drop-shadow(0 0 6px #f00) drop-shadow(0 0 18px #f00)";
+ c.querySelector("button").onclick=()=>{pilih=d;jenis=id=="#ranks"?"rank":"key";$("#modal h3").textContent=d[0];$("#modal p").textContent=d[2];$("#modal").showModal()};
+ $(id).append(c)});
+let pilih,jenis;
+$("#batal").onclick=()=>$("#modal").close();
+$("#lamp").onclick=()=>document.body.classList.toggle("off");
+addEventListener("pointermove",e=>{document.body.style.setProperty("--x",e.clientX+"px");document.body.style.setProperty("--y",e.clientY+"px")});
+$("#form").onsubmit=e=>{e.preventDefault();
+ const nama=pilih[0].replace("🗝️ ","");
+ const teks=pilih[2]=="Syarat khusus"?`Halo admin SeaNet, saya mau tanya syarat rank ${nama}.`:`Halo admin SeaNet, saya mau beli ${jenis} ${nama} dengan harga ${pilih[2]}.`;
+ window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(`${teks}\nUsername: ${e.target.elements.user.value}`),"_blank");
+ $("#modal").close()};
+</script>
+</body>
+</html>
